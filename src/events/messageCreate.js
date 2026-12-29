@@ -49,8 +49,8 @@ export default {
 
 async function handleAutoDivider(message, client) {
   try {
-    const cfg = await getDividerConfig(client, message.guild.id);
-    if (!cfg.enabled || !cfg.channelId || !cfg.url || message.channel.id !== cfg.channelId) {
+    const cfg = await getChannelDivider(client, message.guild.id, message.channel.id);
+    if (!cfg || !cfg.enabled || !cfg.url) {
       return;
     }
 
@@ -61,7 +61,7 @@ async function handleAutoDivider(message, client) {
 
     const sent = await message.channel.send(cfg.url);
     if (cfg.sticky) {
-      await updateDividerConfig(client, message.guild.id, { lastMessageId: sent.id });
+      await updateChannelLastMessage(client, message.guild.id, message.channel.id, sent.id);
     }
   } catch (error) {
     logger.error('Error sending auto-divider:', error);
