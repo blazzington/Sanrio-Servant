@@ -3,7 +3,7 @@ import {
   getDividerConfig,
   saveDividerConfig,
   updateDividerConfig,
-} from '../services/dividerConfig.js';
+} from '../../services/dividerConfig.js';
 
 function isValidHttpUrl(value) {
   try {
