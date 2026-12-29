@@ -23,8 +23,8 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "Custom Status", // required by Discord API, not shown in the client
-        state: "Exploring Sanrio Castle!",     // this is what people actually see
+        name: "Exploring Sanrio Castle!", // required by Discord API, not shown in the client
+        state: "Chillaxing in Cafe Cinnamon",     // this is what people actually see
         type: 0,               // Custom
       },
     ],
