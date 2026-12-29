@@ -18,7 +18,7 @@ import {
   isValidCountingMessage,
   recordCorrectCount,
 } from '../services/countingGameService.js';
-import { getDividerConfig, updateDividerConfig } from '../services/dividerConfig.js';
+import { getChannelDivider, updateChannelLastMessage } from '../services/dividerConfig.js';
 
 const MESSAGE_XP_RATE_LIMIT_ATTEMPTS = 12;
 const MESSAGE_XP_RATE_LIMIT_WINDOW_MS = 10000;
