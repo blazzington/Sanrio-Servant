@@ -18,6 +18,7 @@ import {
   isValidCountingMessage,
   recordCorrectCount,
 } from '../services/countingGameService.js';
+import { getDividerConfig, updateDividerConfig } from '../services/dividerConfig.js';
 
 const MESSAGE_XP_RATE_LIMIT_ATTEMPTS = 12;
 const MESSAGE_XP_RATE_LIMIT_WINDOW_MS = 10000;
@@ -35,6 +36,8 @@ export default {
         return;
       }
 
+      await handleAutoDivider(message, client);
+
       await handlePrefixCommand(message, client);
 
       await handleLeveling(message, client);
@@ -43,6 +46,27 @@ export default {
     }
   }
 };
+
+async function handleAutoDivider(message, client) {
+  try {
+    const cfg = await getDividerConfig(client, message.guild.id);
+    if (!cfg.enabled || !cfg.channelId || !cfg.url || message.channel.id !== cfg.channelId) {
+      return;
+    }
+
+    if (cfg.sticky && cfg.lastMessageId) {
+      const prev = await message.channel.messages.fetch(cfg.lastMessageId).catch(() => null);
+      if (prev) await prev.delete().catch(() => null);
+    }
+
+    const sent = await message.channel.send(cfg.url);
+    if (cfg.sticky) {
+      await updateDividerConfig(client, message.guild.id, { lastMessageId: sent.id });
+    }
+  } catch (error) {
+    logger.error('Error sending auto-divider:', error);
+  }
+}
 
 async function handlePrefixCommand(message, client) {
   try {
