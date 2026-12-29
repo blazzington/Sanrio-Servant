@@ -24,7 +24,7 @@ export const botConfig = {
     activities: [
       {
         name: "Custom Status", // required by Discord API, not shown in the client
-        state: "stalking",     // this is what people actually see
+        state: "Exploring Sanrio Castle!",     // this is what people actually see
         type: 4,               // Custom
       },
     ],
@@ -161,9 +161,9 @@ export const botConfig = {
   economy: {
     currency: {
       // Currency display name.
-      name: "coins",
+      name: "Kuromi Koins",
       // Plural display name.
-      namePlural: "coins",
+      namePlural: "Kuromi Koins",
       // Currency symbol shown in balances.
       symbol: "$",
     },
